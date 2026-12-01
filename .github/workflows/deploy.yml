@@ -1,11 +1,16 @@
 
-name: Validacion y despliegue automatico
+name: Integracion y Despliegue Continuo
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - develop
+      - 'feature/**'
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - develop
   workflow_dispatch:
 
 permissions:
@@ -13,40 +18,58 @@ permissions:
 
 jobs:
   build:
+    name: Integracion continua
     runs-on: ubuntu-latest
 
     steps:
-      - name: Obtener codigo
+      - name: Obtener codigo fuente
         uses: actions/checkout@v6
 
-      - name: Validar aplicacion
+      - name: Configurar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Validar codigo fuente
         run: |
           test -s index.html
           test -s styles.css
-          test -s app.js
           node --check app.js
-          grep -q 'href="styles.css"' index.html
-          grep -q 'src="app.js"' index.html
+          node --check incidencias.js
 
-      - name: Preparar archivos
-        if: github.ref == 'refs/heads/main'
+      - name: Ejecutar pruebas automatizadas
+        run: npm test
+
+      - name: Construir aplicacion
         run: |
-          mkdir -p public
-          cp index.html styles.css app.js public/
+          mkdir -p dist
+          cp index.html styles.css app.js incidencias.js dist/
+
+      - name: Generar artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: sistema-incidencias
+          path: dist/
+          retention-days: 30
 
       - name: Configurar GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
 
-      - name: Subir sitio web
+      - name: Preparar artefacto de despliegue
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./public
+          path: dist/
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    name: Despliegue continuo
     needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     permissions:
@@ -59,6 +82,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Publicar sitio web
+      - name: Publicar aplicacion
         id: deployment
         uses: actions/deploy-pages@v4
