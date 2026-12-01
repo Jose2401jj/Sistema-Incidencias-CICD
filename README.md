@@ -269,6 +269,23 @@ Las variantes Básica y Premium representan configuraciones funcionales y no con
 
 La aplicación no dispone de un servidor de base de datos centralizado ni sincronización de incidencias entre usuarios.
 
+
+## Diagramas técnicos del proyecto
+
+### Modelo de características
+
+El modelo representa las funcionalidades obligatorias y opcionales de las variantes Básica y Premium, utilizando una única base de código.
+
+![Modelo de características](docs/Modelo_de_caracteristicas.drawio.png)
+
+### Diagrama de integración y despliegue continuo
+
+Representa el proceso automatizado de GitHub Actions, incluyendo construcción, pruebas, detección de fallos, generación de artefactos y despliegue en GitHub Pages.
+
+![Diagrama del pipeline CI/CD](docs/Diagrama_pipeline_CICD.drawio.png)
+
+---
+
 ## 19. Enlaces del proyecto
 
 - [Repositorio GitHub](https://github.com/Jose2401jj/Sistema-Incidencias-CICD)
