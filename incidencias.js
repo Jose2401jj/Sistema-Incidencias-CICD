@@ -27,9 +27,65 @@ function buscarIncidencias(incidencias, busqueda) {
   );
 }
 
+function filtrarPorEstado(incidencias, estado) {
+  if (estado === "todos") {
+    return incidencias;
+  }
+
+  return incidencias.filter(
+    (inc) => inc.estado === estado
+  );
+}
+
+function generarEstadisticas(incidencias) {
+  return {
+    total: incidencias.length,
+
+    abiertas: incidencias.filter(
+      (inc) => inc.estado === "Abierta"
+    ).length,
+
+    enProceso: incidencias.filter(
+      (inc) => inc.estado === "En proceso"
+    ).length,
+
+    cerradas: incidencias.filter(
+      (inc) => inc.estado === "Cerrada"
+    ).length,
+  };
+}
+
+function generarCSV(incidencias) {
+  const encabezado = "ID,Titulo,Descripcion,Estado";
+
+  function escapar(valor) {
+    let texto = String(valor);
+
+    if (/^[\s]*[=+\-@]/.test(texto)) {
+      texto = "'" + texto;
+    }
+
+    return '"' + texto.replace(/"/g, '""') + '"';
+  }
+
+  const filas = incidencias.map((inc) =>
+    [
+      inc.id,
+      escapar(inc.titulo),
+      escapar(inc.descripcion),
+      escapar(inc.estado),
+    ].join(",")
+  );
+
+  return [encabezado, ...filas].join("\r\n");
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     registrarIncidencia,
     buscarIncidencias,
+    filtrarPorEstado,
+    generarEstadisticas,
+    generarCSV,
   };
 }

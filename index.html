@@ -4,25 +4,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sistema de Registro de Incidencias</title>
+  <title>Sistema de Gestión de Incidencias</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
-    <h1>Registro de Incidencias</h1>
+
+    <header class="encabezado">
+      <h1>Sistema de Gestión de Incidencias</h1>
+      <p>Registro, seguimiento y control de incidencias</p>
+      <span id="version" class="etiqueta-version"></span>
+    </header>
+
+    <section class="card">
+      <h2>Configuración del sistema</h2>
+
+      <label for="variante">Variante del aplicativo</label>
+
+      <select id="variante">
+        <option value="basica">Versión Básica</option>
+        <option value="premium">Versión Premium</option>
+      </select>
+
+      <p id="detalle-variante"></p>
+    </section>
 
     <section class="card">
       <h2>Nueva incidencia</h2>
+
       <form id="form-incidencia">
         <input id="titulo" placeholder="Título" required>
-        <textarea id="descripcion" placeholder="Descripción" required></textarea>
+
+        <textarea id="descripcion"
+          placeholder="Descripción" required></textarea>
+
         <select id="estado">
           <option>Abierta</option>
           <option>En proceso</option>
           <option>Cerrada</option>
         </select>
-        <button type="submit">Registrar</button>
+
+        <button type="submit">Registrar incidencia</button>
       </form>
+    </section>
+
+    <section class="card" id="panel-reportes" hidden>
+      <h2>Reportes estadísticos</h2>
+
+      <div class="estadisticas">
+        <div class="indicador total">
+          <span>Total</span>
+          <strong id="total">0</strong>
+        </div>
+
+        <div class="indicador abiertas">
+          <span>Abiertas</span>
+          <strong id="abiertas">0</strong>
+        </div>
+
+        <div class="indicador proceso">
+          <span>En proceso</span>
+          <strong id="en-proceso">0</strong>
+        </div>
+
+        <div class="indicador cerradas">
+          <span>Cerradas</span>
+          <strong id="cerradas">0</strong>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -35,10 +84,31 @@
         aria-label="Buscar incidencias por título"
       >
 
+      <div id="panel-filtros" hidden>
+        <label for="filtro-estado">Filtrar por estado</label>
+
+        <select id="filtro-estado">
+          <option value="todos">Todos los estados</option>
+          <option value="Abierta">Abiertas</option>
+          <option value="En proceso">En proceso</option>
+          <option value="Cerrada">Cerradas</option>
+        </select>
+      </div>
+
+      <button id="exportar" class="boton-exportar" hidden>
+        Exportar incidencias a CSV
+      </button>
+
       <ul id="lista"></ul>
     </section>
+
+    <footer>
+      Sistema de Gestión de Incidencias | UNEMI | v1.1.0
+    </footer>
+
   </main>
-  
+
+  <script src="config.js"></script>
   <script src="incidencias.js"></script>
   <script src="app.js"></script>
 </body>
