@@ -99,6 +99,6 @@ describe("Sistema de Gestión de Incidencias", () => {
     );
 
     expect(primera.id).toBe(1);
-    expect(segunda.id).toBe(99);
+    expect(segunda.id).toBe(2);
   });
 });
