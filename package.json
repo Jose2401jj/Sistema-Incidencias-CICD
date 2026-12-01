@@ -1,6 +1,6 @@
 {
   "name": "sistema-incidencias-cicd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Aplicación web desarrollada para registrar, visualizar y buscar incidencias reportadas por los usuarios.",
   "main": "app.js",
   "scripts": {

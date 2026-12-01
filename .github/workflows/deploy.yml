@@ -40,6 +40,7 @@ jobs:
           test -s styles.css
           node --check app.js
           node --check incidencias.js
+          node --check config.js
 
       - name: Ejecutar pruebas automatizadas
         run: npm test
@@ -47,7 +48,7 @@ jobs:
       - name: Construir aplicacion
         run: |
           mkdir -p dist
-          cp index.html styles.css app.js incidencias.js dist/
+          cp index.html styles.css app.js incidencias.js config.js dist/
 
       - name: Generar artefacto descargable
         uses: actions/upload-artifact@v4
