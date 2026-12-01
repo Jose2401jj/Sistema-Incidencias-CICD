@@ -8,10 +8,9 @@ const buscar = document.getElementById("buscar");
 function mostrar() {
   lista.innerHTML = "";
 
-  const textoBusqueda = buscar.value.toLowerCase().trim();
-
-  const resultados = incidencias.filter((inc) =>
-    inc.titulo.toLowerCase().includes(textoBusqueda)
+  const resultados = buscarIncidencias(
+    incidencias,
+    buscar.value
   );
 
   resultados.forEach((inc) => {
@@ -34,26 +33,24 @@ function mostrar() {
 
 buscar.addEventListener("input", mostrar);
 
-
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const titulo = document.getElementById("titulo").value.trim();
-  const descripcion = document.getElementById("descripcion").value.trim();
+  const titulo = document.getElementById("titulo").value;
+  const descripcion = document.getElementById("descripcion").value;
   const estado = document.getElementById("estado").value;
 
-  if (!titulo || !descripcion) {
-    alert("El título y la descripción no pueden estar vacíos.");
-    return;
+  try {
+    registrarIncidencia(
+      incidencias,
+      titulo,
+      descripcion,
+      estado
+    );
+
+    form.reset();
+    mostrar();
+  } catch (error) {
+    alert(error.message);
   }
-
-  incidencias.push({
-    id: incidencias.length + 1,
-    titulo,
-    descripcion,
-    estado,
-  });
-
-  form.reset();
-  mostrar();
 });
