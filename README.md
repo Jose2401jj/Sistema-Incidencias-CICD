@@ -1,155 +1,285 @@
+# Sistema de Gestión de Incidencias - CI/CD
 
-# Sistema de Registro de Incidencias
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
+![Tests](https://img.shields.io/badge/tests-18%20passed-brightgreen)
+![CI/CD](https://github.com/Jose2401jj/Sistema-Incidencias-CICD/actions/workflows/deploy.yml/badge.svg)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
 
-## Descripción del proyecto
+## 1. Descripción del proyecto
 
-Aplicación web desarrollada para registrar, visualizar y buscar incidencias reportadas por los usuarios.
+Aplicación web desarrollada para registrar, visualizar, buscar y gestionar incidencias reportadas por los usuarios.
 
-Este proyecto corresponde a la asignatura Gestión de la Configuración del Software de la Universidad Estatal de Milagro (UNEMI).
+El proyecto corresponde a la asignatura Gestión de la Configuración del Software de la Universidad Estatal de Milagro (UNEMI).
 
-Su objetivo es aplicar los principios de gestión de versiones, control de cambios, despliegue continuo y mejora continua mediante Git, GitHub, GitHub Actions y GitHub Pages.
+Su propósito es aplicar los principios de integración continua, despliegue continuo, pruebas automatizadas, gestión de versiones, variabilidad y reutilización de software mediante Git, GitHub, GitHub Actions y GitHub Pages.
 
-## Funcionalidades
+## 2. Integrantes
 
-- Registro de incidencias con título, descripción y estado.
+| Integrante | Usuario de GitHub |
+|---|---|
+| Jose Manuel Sanchez Puga | Jose2401jj |
+| Steven Ricardo Garcia | Sgarcia27 |
+| Elkin Salvatierra | Elkinv |
+| Ricardo Diaz | Ricardo14Diaz |
+
+## 3. Funcionalidades
+
+### Funcionalidades comunes
+
+- Registro de incidencias.
 - Visualización del listado de incidencias.
-- Estados disponibles: Abierta, En proceso y Cerrada.
-- Búsqueda dinámica de incidencias por título.
+- Búsqueda dinámica por título.
+- Asignación de estados: Abierta, En proceso y Cerrada.
 - Validación de campos obligatorios.
-- Prevención del registro de títulos y descripciones que contienen únicamente espacios.
-- Persistencia local de incidencias entre recargas del navegador.
-- Publicación automática mediante GitHub Actions y GitHub Pages.
+- Generación automática de identificadores consecutivos.
 
-Nota: Las incidencias se guardan en el almacenamiento local del navegador actual; no se sincronizan entre dispositivos ni usuarios.
+### Funcionalidades Premium
 
-## Tecnologías utilizadas
+- Reportes estadísticos.
+- Contadores de incidencias por estado.
+- Filtrado de incidencias por estado.
+- Exportación de incidencias a CSV.
 
-- HTML5: estructura de la aplicación.
-- CSS3: estilos y presentación visual.
-- JavaScript: funcionalidades y validaciones.
-- Git: control de versiones.
-- GitHub: repositorio y colaboración.
-- GitHub Actions: validación y despliegue automático.
-- GitHub Pages: publicación de la aplicación web.
+## 4. Gestión de variabilidad
 
-## Estructura del proyecto
+La aplicación implementa dos variantes mediante feature flags, utilizando una única base de código.
+
+| Característica | Básica | Premium |
+|---|:---:|:---:|
+| Registro de incidencias | Sí | Sí |
+| Listado de incidencias | Sí | Sí |
+| Búsqueda por título | Sí | Sí |
+| Asignación de estado | Sí | Sí |
+| Reportes estadísticos | No | Sí |
+| Filtro por estado | No | Sí |
+| Exportación CSV | No | Sí |
+
+El archivo `config.js` centraliza las configuraciones de las variantes y permite habilitar o deshabilitar las funcionalidades adicionales.
+
+La selección de variantes es mutuamente excluyente (XOR): el usuario selecciona la versión Básica o Premium.
+
+## 5. Reutilización de software
+
+Ambas variantes reutilizan la misma estructura, interfaz gráfica y lógica de negocio.
+
+La separación de responsabilidades permite mantener una única base de código, reducir la duplicación y facilitar el mantenimiento y la incorporación de nuevas funcionalidades.
+
+## 6. Tecnologías utilizadas
+
+| Tecnología | Propósito |
+|---|---|
+| HTML5 | Estructura del aplicativo |
+| CSS3 | Diseño de la interfaz gráfica |
+| JavaScript | Lógica de negocio y funcionalidades |
+| Node.js 24 | Entorno de ejecución de pruebas |
+| npm | Gestión de dependencias |
+| Jest | Pruebas automatizadas |
+| Git | Control de versiones |
+| GitHub | Repositorio y colaboración |
+| GitHub Actions | Automatización CI/CD |
+| GitHub Pages | Publicación del aplicativo |
+| Draw.io | Modelado de diagramas |
+
+## 7. Estructura del proyecto
 
 ```text
-Sistema-incidencias/
+Sistema-Incidencias-CICD/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
+├── tests/
+│   ├── incidencias.test.js
+│   ├── config.test.js
+│   └── premium.test.js
+├── app.js
+├── config.js
+├── incidencias.js
 ├── index.html
 ├── styles.css
-├── app.js
+├── package.json
+├── package-lock.json
+├── .gitignore
 └── README.md
 ```
 
-## Instalación y ejecución
+## 8. Instalación y ejecución local
 
-1. Clonar el repositorio:
+### Requisitos
+
+- Git.
+- Node.js 24.
+- npm.
+- Navegador web.
+
+### Clonar el repositorio
 
 ```bash
-git clone https://github.com/Ricardo14Diaz/Sistema-incidencias.git
+git clone https://github.com/Jose2401jj/Sistema-Incidencias-CICD.git
+cd Sistema-Incidencias-CICD
 ```
 
-2. Ingresar a la carpeta:
+### Instalar dependencias
 
 ```bash
-cd Sistema-incidencias
+npm ci
 ```
 
-3. Abrir el archivo `index.html` en el navegador o ejecutar el proyecto mediante Live Server en Visual Studio Code.
+### Ejecutar la aplicación
 
-## Aplicación desplegada
+Abrir el archivo `index.html` en el navegador o utilizar Live Server desde Visual Studio Code.
 
-https://ricardo14diaz.github.io/Sistema-incidencias/
+### Ejecutar las pruebas automatizadas
 
-## Gestión de ramas
+```bash
+npm test
+```
 
-El proyecto utiliza la rama principal `main` y ramas de trabajo para desarrollar funcionalidades y correcciones.
+## 9. Pruebas automatizadas
 
-| Rama | Descripción |
+El proyecto utiliza Jest para verificar el comportamiento de la lógica de negocio, las configuraciones y las funcionalidades Premium.
+
+| Suite de pruebas | Resultado |
 |---|---|
-| main | Versión principal y estable del proyecto |
-| feature/version-inicial | Desarrollo inicial del sistema |
-| Steven | Mejoras de estilos, corrección de CSS y persistencia local de incidencias |
-| feature/buscador-incidencias | Implementación de búsqueda dinámica |
-| fix/validacion-campos | Corrección de campos vacíos |
-| feature/deploy-pages | Automatización del despliegue |
+| incidencias.test.js | PASS |
+| config.test.js | PASS |
+| premium.test.js | PASS |
 
-Los cambios se integran a `main` mediante Pull Requests.
+Resultados de la versión 1.1.0:
 
-## Historial de versiones
+- Suites aprobadas: 3 de 3.
+- Pruebas aprobadas: 18 de 18.
+- Pruebas fallidas: 0.
+- Porcentaje de pruebas aprobadas: 100%.
 
-### v1.0.0 - Versión inicial
+## 10. Integración continua (CI)
 
-- Registro de incidencias.
-- Listado de incidencias.
-- Estructura HTML, CSS y JavaScript.
-- Documentación inicial del proyecto.
+El pipeline se encuentra configurado en `.github/workflows/deploy.yml`.
 
-### v1.1.0 - Buscador de incidencias
+La integración continua ejecuta automáticamente las siguientes actividades:
 
-- Incorporación del buscador dinámico por título.
-- Filtrado de incidencias sin recargar la página.
-- Mejoras en la consulta de registros.
+1. Obtención del código fuente.
+2. Configuración de Node.js 24.
+3. Instalación de dependencias mediante npm ci.
+4. Validación de archivos y sintaxis JavaScript.
+5. Ejecución de pruebas automatizadas mediante Jest.
+6. Construcción del aplicativo en el directorio dist.
+7. Generación de un artefacto descargable.
 
-### v1.1.1 - Corrección de validación de campos
+El pipeline se ejecuta ante cambios en main, develop y feature/**, así como en Pull Requests dirigidos a main o develop.
 
-- Corrección del registro de campos en blanco.
-- Validaciones mediante `trim()`.
-- Mensaje de alerta cuando se introducen datos no válidos.
+También admite ejecución manual.
 
-## Pull Requests realizados
+## 11. Despliegue continuo (CD)
 
-| PR | Descripción |
+El despliegue se realiza automáticamente mediante GitHub Pages.
+
+Para publicar el aplicativo se deben cumplir las siguientes condiciones:
+
+- La integración continua debe finalizar correctamente.
+- Las pruebas automatizadas deben ser exitosas.
+- La ejecución debe corresponder a la rama main.
+- El evento no debe ser un Pull Request.
+
+El despliegue utiliza los archivos generados durante la construcción del aplicativo.
+
+## 12. Validación de fallos y recuperación
+
+Se realizó una prueba controlada modificando intencionalmente el valor esperado de un identificador consecutivo.
+
+El pipeline detectó el fallo, interrumpió la ejecución e impidió continuar con las etapas posteriores.
+
+Posteriormente, se corrigió el valor esperado y se ejecutó nuevamente el pipeline, obteniendo un resultado exitoso.
+
+Esta actividad permitió demostrar la detección automatizada de errores y la recuperación del proceso de integración continua.
+
+## 13. Estrategia de ramas
+
+| Rama | Propósito |
 |---|---|
-| #1 | Implementación de la versión inicial |
-| #2 | Mejoras visuales y corrección de CSS |
-| #3 | Implementación del buscador de incidencias |
-| #5 | Corrección de validación de campos |
-| #6 | Automatización mediante GitHub Actions |
+| main | Código estable y desplegado |
+| develop | Integración de funcionalidades |
+| feature/pruebas-ci | Implementación de pruebas y CI/CD |
+| feature/variabilidad | Implementación de variantes |
+| docs/documentacion-final | Actualización de documentación |
 
-Todos estos Pull Requests fueron fusionados con `main`.
+Los cambios se desarrollan en ramas independientes, se integran mediante Pull Requests hacia develop y posteriormente se incorporan a main.
 
-## Convenciones de commits
+## 14. Pull Requests
 
-Se utilizan prefijos descriptivos para identificar los cambios:
+| PR | Descripción | Estado |
+|---|---|---|
+| #1 | Implementación de pruebas automatizadas e integración continua | Merged |
+| #2 | Integración de la versión estable y despliegue continuo | Merged |
+| #3 | Implementación de variantes Básica y Premium | Merged |
+| #4 | Integración y despliegue de la versión 1.1.0 | Merged |
 
-- `feat:` nuevas funcionalidades.
-- `fix:` corrección de errores.
-- `style:` cambios visuales.
-- `docs:` actualización de documentación.
-- `ci:` integración y despliegue continuo.
+## 15. Historial de versiones
 
-## Despliegue automático
+### v1.0.0 - Primera versión estable
 
-Se configuró el archivo `.github/workflows/deploy.yml` para automatizar la validación y el despliegue de la aplicación.
+- Registro, listado y búsqueda de incidencias.
+- Validación de campos obligatorios.
+- Seis pruebas automatizadas.
+- Integración continua mediante GitHub Actions.
+- Generación de artefactos.
+- Despliegue continuo mediante GitHub Pages.
 
-El flujo realiza las siguientes actividades:
+### v1.1.0 - Variabilidad y reutilización del software
 
-1. Obtiene el código del repositorio.
-2. Comprueba la existencia de los archivos principales.
-3. Valida la sintaxis de JavaScript.
-4. Prepara los archivos de publicación.
-5. Despliega la aplicación en GitHub Pages cuando se actualiza `main` y la validación es exitosa.
+- Implementación de las variantes Básica y Premium.
+- Gestión de variabilidad mediante feature flags.
+- Reportes estadísticos.
+- Filtrado por estado.
+- Exportación CSV.
+- Mejoramiento de la interfaz gráfica.
+- Incorporación de 12 nuevas pruebas automatizadas.
+- Actualización del pipeline CI/CD.
+- Despliegue exitoso de ambas variantes.
 
-## Mejora continua
+## 16. Convenciones de commits
 
-Se identificó el Issue #4, relacionado con el registro de incidencias que contenían solamente espacios en blanco.
+Se utilizan prefijos descriptivos para identificar los cambios realizados:
 
-La corrección fue implementada mediante la rama `fix/validacion-campos` y fusionada a través del Pull Request #5.
+- feat: nuevas funcionalidades.
+- fix: corrección de errores.
+- test: implementación o modificación de pruebas.
+- ci: configuración de integración y despliegue continuo.
+- docs: actualización de documentación.
+- style: cambios visuales.
+- refactor: reorganización del código.
 
-La solución quedó documentada en la versión `v1.1.1`.
+## 17. Resultados obtenidos
 
-## Colaboradores con contribuciones registradas
+| Indicador | Resultado |
+|---|---|
+| Versiones publicadas | 2 |
+| Variantes implementadas | 2 |
+| Suites de pruebas aprobadas | 3 |
+| Pruebas automatizadas exitosas | 18 |
+| Porcentaje de pruebas aprobadas | 100% |
+| Duración del pipeline de la versión 1.1.0 | 39 segundos |
+| Integración continua | Exitosa |
+| Despliegue continuo | Exitoso |
 
-- Ricardo14Diaz: desarrollo inicial y gestión del repositorio.
-- Jose2401jj: buscador, validación de campos y despliegue automático.
-- Sgarcia27: mejoras de estilos y corrección de CSS.
-- Elkinv: mejoras de estilos
+## 18. Alcance y limitaciones
 
-## Repositorio
+El aplicativo constituye un proyecto académico de demostración de CI/CD y variabilidad de software.
 
-https://github.com/Ricardo14Diaz/Sistema-incidencias
+Las variantes Básica y Premium representan configuraciones funcionales y no constituyen un sistema comercial de licencias o control de acceso.
+
+La aplicación no dispone de un servidor de base de datos centralizado ni sincronización de incidencias entre usuarios.
+
+## 19. Enlaces del proyecto
+
+- [Repositorio GitHub](https://github.com/Jose2401jj/Sistema-Incidencias-CICD)
+- [Aplicativo desplegado](https://jose2401jj.github.io/Sistema-Incidencias-CICD/)
+- [GitHub Actions](https://github.com/Jose2401jj/Sistema-Incidencias-CICD/actions)
+- [Pull Requests](https://github.com/Jose2401jj/Sistema-Incidencias-CICD/pulls)
+- [Historial de Releases](https://github.com/Jose2401jj/Sistema-Incidencias-CICD/releases)
+- [Repositorio original](https://github.com/Ricardo14Diaz/Sistema-incidencias)
+
+---
+
+Universidad Estatal de Milagro (UNEMI)
+
+Gestión de la Configuración del Software - 2026
